@@ -102,6 +102,7 @@ function(ws_resolve_bundled_helpers)
     set(_SRC_wstunnel_WIN     "${WS_WSTUNNEL_WIN_EXE}")
     set(_SRC_wstunnel_POSIX    "${_vcpkg_tools}/wstunnel/wstunnel")
     set(_SRC_amneziawg_POSIX   "${_vcpkg_tools}/amneziawg/amneziawg-go")
+    set(_SRC_strongswan_POSIX  "${_vcpkg_tools}/strongswan/charon")
 
     # amneziawg on Windows bundles raw DLLs instead of a single prefixed binary.
     set(_SRC_amneziawg_WIN_DLLS

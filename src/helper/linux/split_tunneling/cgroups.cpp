@@ -28,12 +28,13 @@ bool CGroups::enable(const ConnectStatus &connectStatus, bool isAllowLanTraffic,
     // host; the address is the authoritative "host has physical v6" signal — the interface
     // name falls back to the v4 name (AdapterGatewayInfo::adapterNameV6) so it can't be used
     // to distinguish a real v6 default from a v4-only host.
-    // wgFwmark is the WireGuard fwmark in hex (e.g. "0xca6c"), matching iproute2's
-    // `ip rule show` output so the script can locate the WG `not fwmark` rule independently
-    // of its (possibly varying) routing-table id. Single source of truth: marks::kWireGuardFwMark.
-    std::ostringstream wgFwmarkStream;
-    wgFwmarkStream << "0x" << std::hex << marks::kWireGuardFwMark;
-    const std::string wgFwmark = wgFwmarkStream.str();
+    // tunnelFwmark is the WireGuard (or IKEv2, which is routed the same way) fwmark in hex (e.g. "0xca6c"), matching iproute2's
+    // `ip rule show` output so the script can locate the tunnel's `not fwmark` rule independently
+    // of its (possibly varying) routing-table id. Single source of truth: network_marks.h.
+    std::ostringstream tunnelFwmarkStream;
+    tunnelFwmarkStream << "0x" << std::hex
+                       << (connectStatus.protocol == kCmdProtocolIkev2 ? marks::kIkev2FwMark : marks::kWireGuardFwMark);
+    const std::string tunnelFwmark = tunnelFwmarkStream.str();
 
     int ret = Utils::executeCommand(WS_LINUX_INSTALL_DIR "/scripts/cgroups-up",
                                     { mark_,
@@ -50,7 +51,7 @@ bool CGroups::enable(const ConnectStatus &connectStatus, bool isAllowLanTraffic,
                                       connectStatus.vpnAdapter.gatewayIpV6.toString(),
                                       connectStatus.defaultAdapter.adapterNameV6,
                                       connectStatus.defaultAdapter.adapterIpV6.toString(),
-                                      wgFwmark },
+                                      tunnelFwmark },
                                     &out);
     if (ret != 0) {
         spdlog::error("cgroups-up script failed: {}", out);

@@ -17,11 +17,7 @@ struct CommandHelp
     QString details;
 };
 
-#ifdef Q_OS_LINUX
-const QString kProtocols = "wireguard, udp, tcp, stealth, wstunnel";
-#else
 const QString kProtocols = "wireguard, ikev2, udp, tcp, stealth, wstunnel";
-#endif
 
 const QStringList kGroups = { "Connection", "Locations", "IP address", "Account", "Application" };
 

@@ -30,6 +30,9 @@ std::string setOpenVpnDcoMode(const std::string &pars);
 std::string installerStageAndVerify(const std::string &pars);
 std::string installerCleanupStaged(const std::string &pars);
 std::string setDebugTrace(const std::string &pars);
+std::string startIkev2(const std::string &pars);
+std::string getIkev2Status(const std::string &pars);
+std::string stopIkev2(const std::string &pars);
 
 static const std::map<const HelperCommand, std::function<std::string(const std::string &)>> kCommands = {
     { HelperCommand::getHelperVersion, getHelperVersion },
@@ -55,7 +58,10 @@ static const std::map<const HelperCommand, std::function<std::string(const std::
     { HelperCommand::setOpenVpnDcoMode, setOpenVpnDcoMode },
     { HelperCommand::installerStageAndVerify, installerStageAndVerify },
     { HelperCommand::installerCleanupStaged, installerCleanupStaged },
-    { HelperCommand::setDebugTrace, setDebugTrace }
+    { HelperCommand::setDebugTrace, setDebugTrace },
+    { HelperCommand::startIkev2, startIkev2 },
+    { HelperCommand::getIkev2Status, getIkev2Status },
+    { HelperCommand::stopIkev2, stopIkev2 }
 };
 
 std::string processCommand(HelperCommand cmdId, const std::string &pars, uid_t clientUid);

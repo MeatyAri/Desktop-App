@@ -51,6 +51,7 @@ pre_remove() {
         systemctl disable windscribe-helper || true
         nft delete table inet windscribe 2>/dev/null || true
         ip link del utun420 2>/dev/null || true
+        ip link del utun421 2>/dev/null || true
         userdel -f windscribe || true
         groupdel -f windscribe || true
         rm -rf /etc/windscribe

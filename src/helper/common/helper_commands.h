@@ -103,7 +103,12 @@ enum class HelperCommand {
     installerCleanupStaged,
 
     // Common
-    setDebugTrace
+    setDebugTrace,
+
+    // Linux
+    startIkev2,
+    getIkev2Status,
+    stopIkev2
 };
 
 
@@ -161,6 +166,14 @@ enum WireGuardServiceState {
     kWgStateActive,     // WireGuard is connected.
 };
 
+enum Ikev2ServiceState {
+    kIkev2StateNone,        // IKEv2 is not started.
+    kIkev2StateConnecting,
+    kIkev2StateConnected,
+    kIkev2StateAuthFailed,  // The server rejected the credentials.
+    kIkev2StateFailed,      // Could not connect, or the tunnel went down.
+};
+
 struct ConnectStatus {
     bool isConnected;
     CmdProtocolType protocol;
@@ -213,6 +226,26 @@ struct DnsLeakProtectConfig
     bool enabled = false;
     std::string vpnInterfaceName;            // tunnel adapter (e.g. wgN/tunN), may be empty
     std::vector<std::string> allowedDnsServers;  // tunnel DNS servers to never blacklist (v4/v6)
+};
+
+struct Ikev2Config
+{
+    std::string serverIp;   // IPv4
+    std::string hostname;   // the identity the server must prove with its certificate
+    std::string username;
+    std::string password;
+    std::string dnsServer;  // replaces the server's DNS servers if not empty
+};
+
+struct Ikev2Status
+{
+    Ikev2ServiceState state = kIkev2StateNone;
+    // Set only while connected.
+    std::string adapterName;
+    std::string ipAddress;
+    std::vector<std::string> dnsServers;
+    unsigned long long bytesReceived = 0;
+    unsigned long long bytesTransmitted = 0;
 };
 
 struct AmneziawgConfig
@@ -348,6 +381,27 @@ void serialize(Archive &ar, DnsLeakProtectConfig &c, const unsigned int /*versio
     ar & c.enabled;
     ar & c.vpnInterfaceName;
     ar & c.allowedDnsServers;
+}
+
+template<class Archive>
+void serialize(Archive &ar, Ikev2Config &c, const unsigned int /*version*/)
+{
+    ar & c.serverIp;
+    ar & c.hostname;
+    ar & c.username;
+    ar & c.password;
+    ar & c.dnsServer;
+}
+
+template<class Archive>
+void serialize(Archive &ar, Ikev2Status &s, const unsigned int /*version*/)
+{
+    ar & s.state;
+    ar & s.adapterName;
+    ar & s.ipAddress;
+    ar & s.dnsServers;
+    ar & s.bytesReceived;
+    ar & s.bytesTransmitted;
 }
 
 template<class Archive>

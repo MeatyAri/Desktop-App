@@ -7,6 +7,7 @@ This application uses the following open source software:
 - Jason A. Donenfeld's Wireguard (MIT)
 - Jason A. Donenfeld's Wintun (GPLv2)
 - OpenVPN (GPLv2)
+- strongSwan (GPLv2)
 - NSIS zlib/libpng
 - OpenSSL (Apache License)
 - RapidJSON (MIT)

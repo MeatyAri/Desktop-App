@@ -107,4 +107,11 @@ if(IS_BUILD_TESTS)
     set_target_properties(tunnelinterfacenames.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
     ws_add_test(tunnelinterfacenames)
     set_tests_properties(tunnelinterfacenames PROPERTIES SKIP_RETURN_CODE 77)
+
+    add_executable(vicimessage.test
+        vicimessage.test.cpp
+        ../ikev2/vicimessage.cpp
+    )
+    set_target_properties(vicimessage.test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+    ws_add_test(vicimessage)
 endif(IS_BUILD_TESTS)

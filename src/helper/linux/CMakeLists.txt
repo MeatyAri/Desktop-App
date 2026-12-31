@@ -35,6 +35,10 @@ set(SOURCES
     dnsleakprotect.cpp
     firewallcontroller.cpp
     firewallonboot.cpp
+    ikev2/ikev2adapter.cpp
+    ikev2/ikev2controller.cpp
+    ikev2/viciclient.cpp
+    ikev2/vicimessage.cpp
     installer_verifier.cpp
     main.cpp
     nftables/nftablescontroller.cpp

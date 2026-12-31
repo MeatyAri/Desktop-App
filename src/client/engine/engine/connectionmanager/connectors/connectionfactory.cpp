@@ -82,6 +82,8 @@ void ConnectionFactory::finishActiveConnections(Helper *helper)
     helper->stopWireGuard();
 #ifdef Q_OS_MACOS
     IKEv2Connection_mac::closeAppActiveConnection();
+#else
+    helper->stopIkev2();
 #endif
 #endif
 }

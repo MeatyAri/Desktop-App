@@ -20,6 +20,7 @@
 #include "dnsleakprotect.h"
 #include "firewallcontroller.h"
 #include "firewallonboot.h"
+#include "ikev2/ikev2controller.h"
 #include "installer_verifier.h"
 #include "network_marks.h"
 #include "nftables/nftablescontroller.h"
@@ -570,5 +571,44 @@ std::string setDebugTrace(const std::string &pars)
     if (enabled) {
         spdlog::info("Debug trace enabled");
     }
+    return std::string();
+}
+
+std::string startIkev2(const std::string &pars)
+{
+    WS_DEBUG_TRACE_SCOPE("startIkev2");
+    Ikev2Config config;
+    CmdDnsManager dnsManager;
+    deserializePars(pars, config, dnsManager);
+
+    if (!Validation::isValidIpv4Address(config.serverIp) || !Validation::isValidDomain(config.hostname)) {
+        spdlog::error("startIkev2: invalid server \"{}\" ({})", config.hostname, config.serverIp);
+        return serializeResult(false);
+    }
+    if (config.username.empty() || !Validation::isPrintableSingleLineAscii(config.username) || config.password.empty()) {
+        spdlog::error("startIkev2: invalid credentials");
+        return serializeResult(false);
+    }
+    if (!config.dnsServer.empty() && !Validation::isValidIpv4Address(config.dnsServer)) {
+        spdlog::error("startIkev2: invalid DNS server \"{}\"", config.dnsServer);
+        return serializeResult(false);
+    }
+    const std::string script = Utils::getDnsScript(dnsManager);
+    if (script.empty()) {
+        spdlog::error("startIkev2: could not find appropriate DNS manager script");
+        return serializeResult(false);
+    }
+    return serializeResult(Ikev2Controller::instance().start(config, script));
+}
+
+std::string getIkev2Status(const std::string &pars)
+{
+    return serializeResult(Ikev2Controller::instance().status());
+}
+
+std::string stopIkev2(const std::string &pars)
+{
+    WS_DEBUG_TRACE_SCOPE("stopIkev2");
+    Ikev2Controller::instance().stop();
     return std::string();
 }

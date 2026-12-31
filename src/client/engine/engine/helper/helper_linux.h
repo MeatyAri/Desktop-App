@@ -14,4 +14,10 @@ public:
     void setOpenVpnDcoMode(bool useDco);
 
     QString installerStageAndVerify(const QString &srcPath);
+
+    // dnsServer replaces the server's DNS servers if not empty.
+    bool startIkev2(const QString &serverIp, const QString &hostname, const QString &username, const QString &password,
+                    const QString &dnsServer);
+    Ikev2Status getIkev2Status();
+    void stopIkev2();
 };

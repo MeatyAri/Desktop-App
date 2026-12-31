@@ -69,10 +69,8 @@ IConnectionAttemptStrategy *ConnectionAttemptStrategyFactory::createStrategy(QSh
         types::ConnectionSettings overrideConnectionSettings = connectionSettings;
         if (isFirewallAlwaysOnPlusEnabled && connectionSettings.protocol().isWireGuardProtocol() && !hasUsableCachedWgConfig) {
             // A substituted IKEv2 would hard-fail the lockdown gate at attempt time; fall through to UDP.
-            // Likewise on platforms without IKEv2 support, where ConnectionSettings would silently revert it to WireGuard.
             const api_responses::PortItem *it = nullptr;
-            if (types::Protocol::supportedProtocols().contains(types::Protocol(types::Protocol::IKEV2)) &&
-                !lockdownBlocksProtocol(isLockdownMode, types::Protocol::IKEV2)) {
+            if (!lockdownBlocksProtocol(isLockdownMode, types::Protocol::IKEV2)) {
                 it = portMap.getPortItemByProtocolType(types::Protocol::IKEV2);
             }
             // if no ikev2 in available protocol list then try UDP

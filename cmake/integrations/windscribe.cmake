@@ -61,6 +61,10 @@ set(WS_COPYRIGHT "Copyright (C) 2026 Windscribe Limited")
 
 # Which helper binaries to bundle.
 set(WS_BUNDLED_HELPER_NAMES openvpn ctrld wstunnel amneziawg)
+if(UNIX AND NOT APPLE)
+    # The IKEv2 daemon. The other platforms use the operating system's IKEv2 client.
+    list(APPEND WS_BUNDLED_HELPER_NAMES strongswan)
+endif()
 
 # Shared libraries to bundle.
 set(WS_SHARED_LIB_NAMES wsnet openssl)
@@ -110,6 +114,7 @@ set(WS_LINUX_RPATH_BINARIES
     ${WS_CLI_EXECUTABLE_NAME}
     helper
     ${WS_PRODUCT_NAME_LOWER}openvpn
+    ${WS_PRODUCT_NAME_LOWER}strongswan
     lib/libwsnet.so
 )
 # The bundled OpenSSL libraries belong in this list too, but their names are only known once

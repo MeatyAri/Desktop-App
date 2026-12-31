@@ -49,7 +49,7 @@ Quote a location that contains spaces (`connect "New York"`); an unquoted second
 | Protocol | Notes |
 |----------|-------|
 | `wireguard` | Recommended; supports post-quantum encryption |
-| `ikev2` | Windows/macOS only |
+| `ikev2` | |
 | `udp` | OpenVPN UDP |
 | `tcp` | OpenVPN TCP |
 | `stealth` | Anti-censorship (stunnel over OpenVPN) |

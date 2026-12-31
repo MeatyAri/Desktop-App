@@ -109,6 +109,7 @@ std::string FirewallController::buildFirewallRules(const FirewallConfig &config,
         // This is necessary because wg packets have uid/gid of the app that created the packet, not wg itself.
         out("ip daddr " + ip + "/32 meta mark " + std::to_string(marks::kWireGuardFwMark) + " accept");
         out("ip daddr " + ip + "/32 meta mark " + std::to_string(marks::kOpenVpnFwMark) + " accept");
+        out("ip daddr " + ip + "/32 meta mark " + std::to_string(marks::kIkev2FwMark) + " accept");
     }
 
     for (const auto &i : config.allowedIps) {
@@ -319,6 +320,13 @@ std::string FirewallController::buildSplitTunnelRules()
         auto add = [&](const std::string &ch, const std::string &e) {
             buf += nft::rule(ch, e);
         };
+
+        // The IKEv2 tunnel's encrypted packets must keep their own mark. Outgoing ones still belong to the
+        // socket of the app that sent the original packet, so the rules below would route them into the
+        // tunnel again. Incoming ones would lose the connection mark their replies rely on.
+        for (const char *chain : {"st_route_out", "st_pre_cm"}) {
+            add(chain, "meta mark " + std::to_string(marks::kIkev2FwMark) + " return");
+        }
 
         if (splitTunnelExclude_) {
             // Excluded apps (in the cgroup) bypass the tunnel: masquerade out the physical adapter and

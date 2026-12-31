@@ -91,6 +91,7 @@ if [ $1 -eq 0 ]; then
     systemctl disable windscribe-helper || true
     nft delete table inet windscribe 2>/dev/null || true
     ip link del utun420 2>/dev/null || true
+    ip link del utun421 2>/dev/null || true
 fi
 
 %postun

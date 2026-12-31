@@ -82,21 +82,24 @@ bool testDropInListsEveryTunnelInterface()
     const std::set<std::string> names = unmanagedInterfaceNames(file, listLines);
     // Appending (+=) rather than assigning keeps the distribution's own list, e.g. Ubuntu's.
     VERIFY(listLines == 1);
-    const std::set<std::string> expected = {TunnelInterfaceNames::kWireGuard, TunnelInterfaceNames::kOpenVpn};
+    const std::set<std::string> expected = {TunnelInterfaceNames::kWireGuard, TunnelInterfaceNames::kOpenVpn,
+                                            TunnelInterfaceNames::kIkev2};
     VERIFY(names == expected);
     return true;
 }
 
 void testNamesFitAndAreDistinct()
 {
-    const std::set<std::string> names = {TunnelInterfaceNames::kWireGuard, TunnelInterfaceNames::kOpenVpn};
-    VERIFY(names.size() == 2);
+    const std::set<std::string> names = {TunnelInterfaceNames::kWireGuard, TunnelInterfaceNames::kOpenVpn,
+                                         TunnelInterfaceNames::kIkev2};
+    VERIFY(names.size() == 3);
     for (const std::string &name : names) {
         VERIFY(!name.empty() && name.size() < 16);  // IFNAMSIZ includes the terminator.
     }
     // OpenVPN infers the device type from the "tun" prefix, and the client's tunnel checks
     // (route filter, default-route and DNS exclusions) match on "tun"/"utun".
     VERIFY(std::string(TunnelInterfaceNames::kOpenVpn).compare(0, 3, "tun") == 0);
+    VERIFY(std::string(TunnelInterfaceNames::kIkev2).compare(0, 4, "utun") == 0);
 }
 
 }  // namespace

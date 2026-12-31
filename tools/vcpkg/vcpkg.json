@@ -46,6 +46,10 @@
         "amneziawg",
         "wstunnel",
         {
+            "name": "strongswan",
+            "platform": "linux"
+        },
+        {
             "name": "wireguard-windows",
             "platform": "windows"
         },

@@ -535,14 +535,8 @@ void TestConnectionAttemptStrategy::testFactoryManualWireguardSubstitutedToIkev2
 
     QVERIFY(!strategy->isAutomaticMode());
     const CurrentConnectionDescr descr = strategy->getCurrentConnectionSettings();
-#ifdef Q_OS_LINUX
-    // IKEv2 is unsupported on Linux; the substitution falls through to OpenVPN UDP.
-    QCOMPARE(descr.protocol, types::Protocol(types::Protocol::OPENVPN_UDP));
-    QCOMPARE(descr.port, 443u);
-#else
     QCOMPARE(descr.protocol, types::Protocol(types::Protocol::IKEV2));
     QCOMPARE(descr.port, 500u);
-#endif
 }
 
 void TestConnectionAttemptStrategy::testFactoryManualWireguardSubstitutionSkipsIkev2UnderLockdown()
@@ -718,13 +712,8 @@ void TestConnectionAttemptStrategy::testFactoryManualWireguardSubstitutionEmptyP
 {
     auto li = makeLocationInfo();
     auto portMap = makePortMap({types::Protocol::WIREGUARD, types::Protocol::IKEV2, types::Protocol::OPENVPN_UDP});
-#ifdef Q_OS_LINUX
-    // The lookup skips unsupported IKEv2 on Linux; exercise the empty-ports guard on the UDP item.
-    portMap.items()[2].ports = {};
-#else
     portMap.items()[1].ports = {};
     portMap.items()[2].ports = {1194};
-#endif
 
     ConnectionAttemptStrategyFactory factory;
     QScopedPointer<IConnectionAttemptStrategy> strategy(

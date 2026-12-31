@@ -50,6 +50,9 @@ Requires:	libxkbcommon-x11
 Requires:	coreutils
 Requires:	desktop-file-utils
 Requires:	libacl
+Requires:	libwayland-client
+Requires:	libwayland-cursor
+Requires:	libwayland-egl
 
 %description
 Unofficial build of the Windscribe client with IKEv2 on Linux. Not made or supported by Windscribe.

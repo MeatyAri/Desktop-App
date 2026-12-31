@@ -36,6 +36,13 @@ Requires:	libxcb-util1
 Requires:	xcb-util-cursor-devel
 Requires:	sudo
 Requires:	shadow
+Requires:	libwayland-client0
+Requires:	libwayland-cursor0
+Requires:	libwayland-egl1
+Requires:	libxkbcommon0
+Requires:	libxkbcommon-x11-0
+Requires:	libxcb-icccm4
+Requires:	libxcb-keysyms1
 Requires:	procps
 Requires:	polkit
 Requires:	pkexec

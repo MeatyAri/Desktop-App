@@ -118,7 +118,7 @@ if(BUILD_DEB)
 
     # Update version and architecture in control file
     add_custom_command(TARGET package-deb PRE_BUILD
-        COMMAND sed -i "s/Version: .*/Version: ${PROJECT_VERSION}/"
+        COMMAND sed -i "s/Version: .*/Version: ${PROJECT_VERSION}+${WS_LINUX_FORK_RELEASE}/"
                 "${DEB_PACKAGE_DIR}/${DEB_PACKAGE_NAME}/DEBIAN/control"
         COMMAND sed -i "s/Architecture: .*/Architecture: ${PACKAGE_ARCH}/"
                 "${DEB_PACKAGE_DIR}/${DEB_PACKAGE_NAME}/DEBIAN/control"
@@ -194,6 +194,8 @@ macro(build_rpm_package TARGET_NAME RPM_TYPE_DIR DISTRO_SUFFIX DISTRO_NAME)
                 "${RPM_BUILD_ROOT}/SPECS/"
         COMMAND sed -i "s/Version:.*/Version: ${PROJECT_VERSION}/"
                 "${RPM_BUILD_ROOT}/SPECS/rpm.spec"
+        COMMAND sed -i "s/Release:.*/Release: 0.${WS_LINUX_FORK_RELEASE}/"
+                "${RPM_BUILD_ROOT}/SPECS/rpm.spec"
     )
 
     # Copy files to BUILD directory
@@ -212,7 +214,7 @@ macro(build_rpm_package TARGET_NAME RPM_TYPE_DIR DISTRO_SUFFIX DISTRO_NAME)
     # Build RPM package
     find_program(RPMBUILD_EXECUTABLE rpmbuild)
     if(RPMBUILD_EXECUTABLE)
-        set(RPM_SOURCE_NAME "${WS_LINUX_PACKAGE_NAME}-${PROJECT_VERSION}-0.${RPM_BUILD_ARCH}.rpm")
+        set(RPM_SOURCE_NAME "${WS_LINUX_PACKAGE_NAME}-${PROJECT_VERSION}-0.${WS_LINUX_FORK_RELEASE}.${RPM_BUILD_ARCH}.rpm")
         set(PACKAGE_ARCH "${RPM_FILENAME_ARCH}${DISTRO_SUFFIX}")
         ws_resolve_output_name("${WS_LINUX_OUTPUT_NAME}" _rpm_resolved_name)
         set(RPM_FINAL_NAME "${_rpm_resolved_name}.rpm")

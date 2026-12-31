@@ -4,6 +4,8 @@ Section: misc
 Architecture: amd64
 Depends: bash, nftables, libc6 (>= 2.35), libstdc++6, libglib2.0-0, libdbus-1-3, libsystemd0, zlib1g, libbrotli1, sudo, passwd, net-tools, procps, polkitd | policykit-1 (<< 0.105-33), pkexec | policykit-1 (<< 0.105-33), iproute2, iputils-ping, iw, ethtool, psmisc, coreutils, libacl1
 Conflicts: windscribe
-Maintainer: Windscribe Limited <hello@windscribe.com>
-Description: Windscribe
- Windscribe CLI Client.
+Maintainer: MeatyAri <68596698+MeatyAri@users.noreply.github.com>
+Homepage: https://github.com/MeatyAri/Desktop-App
+Description: Windscribe (unofficial build with IKEv2)
+ Unofficial build of the Windscribe client with IKEv2 on Linux.
+ Not made or supported by Windscribe.

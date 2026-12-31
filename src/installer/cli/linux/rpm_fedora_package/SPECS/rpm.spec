@@ -8,12 +8,12 @@
 Name:		windscribe-cli
 Version:	2.6.0
 Release:	0
-Summary:	Windscribe CLI Client
+Summary:	Windscribe CLI Client (unofficial build with IKEv2)
 
 Group:		Applications/Internet
 License:	GPLv2
-URL:		https://www.windscribe.com
-Vendor:		Windscribe Limited
+URL:		https://github.com/MeatyAri/Desktop-App
+Vendor:		MeatyAri (unofficial build)
 Source0:	windscribe.tar
 Conflicts:	windscribe
 
@@ -39,7 +39,7 @@ Requires:	coreutils
 Requires:	libacl
 
 %description
-Windscribe CLI client.
+Unofficial build of the Windscribe client with IKEv2 on Linux. Not made or supported by Windscribe.
 
 %prep
 

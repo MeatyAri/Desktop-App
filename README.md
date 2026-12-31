@@ -1,3 +1,45 @@
+# Windscribe for Linux with IKEv2 (unofficial fork)
+
+> [!IMPORTANT]
+> This is a community fork of the [official Windscribe desktop client](https://github.com/Windscribe/Desktop-App). It is **not made, reviewed or supported by Windscribe**. Please don't report problems with it to Windscribe.
+
+## What this fork adds
+
+**IKEv2 on Linux.** The official 2.26 client offers IKEv2 only on Windows and macOS. IKEv2 gets through on some networks that slow down or block the other protocols.
+
+- Choose IKEv2 in the app like any other protocol, or run `windscribe-cli connect best ikev2`. Automatic mode tries it after WireGuard.
+- It works with the app's firewall, DNS settings and split tunneling.
+- Nothing else to install or set up: [strongSwan](https://www.strongswan.org) comes with the packages, and is separate from any strongSwan already on your system.
+
+Everything else is the same as in the official client, version 2.26.9. You need a Windscribe account.
+
+## Install
+
+Download the package for your distribution from the [releases page](https://github.com/MeatyAri/Desktop-App/releases). It replaces the official app and keeps your login and settings. Disconnect and quit Windscribe first.
+
+| Distribution | Command |
+|---|---|
+| Ubuntu 22.04+, Debian 12+ | `sudo apt install ./windscribe-ikev2_*_amd64.deb` |
+| Fedora | `sudo dnf install ./windscribe-ikev2_*_fedora.rpm` |
+| openSUSE | `sudo zypper install --allow-unsigned-rpm ./windscribe-ikev2_*_opensuse.rpm` |
+| Arch | `sudo pacman -U ./windscribe-ikev2_*.pkg.tar.zst` |
+
+Then choose IKEv2 under Preferences > Connection > Connection Mode > Manual.
+
+## Good to know
+
+- **Updates:** the app still offers official updates. Installing one removes IKEv2 again, unless Windscribe has added it by then.
+- **Tested** with a real VPN connection only on Arch Linux. On the other distributions, only installing the package and starting its programs was tested, in containers.
+- **Not signed:** the packages have no signature. Compare them with `SHA256SUMS` on the releases page, or [build them yourself](#linux-build-process).
+- **amd64 only.** There are no arm64 packages.
+- To go back, install the [official package](https://windscribe.com/download) over this one.
+
+The change itself is in one commit on the [`feature/linux-ikev2`](https://github.com/MeatyAri/Desktop-App/tree/feature/linux-ikev2) branch. The request for official support is [Windscribe/Desktop-App#378](https://github.com/Windscribe/Desktop-App/issues/378).
+
+The original README follows.
+
+---
+
 # Windscribe Desktop Application
 
 ![Windscribe splash image](/windscribe_banner.jpg)

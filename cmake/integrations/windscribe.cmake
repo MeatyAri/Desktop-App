@@ -69,6 +69,10 @@ endif()
 # Shared libraries to bundle.
 set(WS_SHARED_LIB_NAMES wsnet openssl)
 
+# Appended to the version of the Linux packages, to tell them from the official ones. They still sort
+# before the next official version, so that its update replaces them.
+set(WS_LINUX_FORK_RELEASE "ikev2.1")
+
 # Common directories for macOS and Linux.
 set(WS_POSIX_CONFIG_DIR "/etc/windscribe")
 

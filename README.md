@@ -29,7 +29,7 @@ Then choose IKEv2 under Preferences > Connection > Connection Mode > Manual.
 ## Good to know
 
 - **Updates:** the app still offers official updates. Installing one removes IKEv2 again, unless Windscribe has added it by then.
-- **Tested** with a real VPN connection only on Arch Linux. On the other distributions, only installing the package and starting its programs was tested, in containers.
+- **Testing so far:** used with real VPN connections only on Arch Linux, with a locally compiled build of the same code. The packages themselves were installed and the app started on Ubuntu 22.04 and 24.04, Debian 12, Fedora 45, openSUSE Leap 15.6 and Arch, in containers.
 - **Not signed:** the packages have no signature. Compare them with `SHA256SUMS` on the releases page, or [build them yourself](#linux-build-process).
 - **amd64 only.** There are no arm64 packages.
 - To go back, install the [official package](https://windscribe.com/download) over this one.
